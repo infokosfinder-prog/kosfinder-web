@@ -1,0 +1,648 @@
+
+/* =====================================================
+   KOSFINDER - LOGIN PAGE
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body.login-page {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    color: #111111;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   BACKGROUND FULL PAGE
+===================================================== */
+
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background-image: url("../assets/login-background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =====================================================
+   BAGIAN KIRI
+===================================================== */
+
+.login-illustration {
+    min-width: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px;
+
+    background: transparent;
+}
+
+/* LOGO */
+
+.login-logo {
+    align-self: flex-start;
+    display: block;
+    text-decoration: none;
+}
+
+.login-logo img {
+    display: block;
+    width: 155px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =====================================================
+   JUDUL DAN DESKRIPSI KIRI
+===================================================== */
+
+.login-intro {
+    width: 100%;
+    max-width: 620px;
+
+    margin: 20px auto 0;
+
+    text-align: center;
+}
+
+.login-intro h1 {
+    color: #080808;
+
+    font-size: clamp(29px, 2.55vw, 38px);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.login-intro h1 span {
+    color: #8215df;
+}
+
+.login-intro p {
+    max-width: 570px;
+
+    margin: 7px auto 0;
+
+    color: #696969;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.45;
+}
+
+/* =====================================================
+   BAGIAN KANAN
+===================================================== */
+
+.login-form-section {
+    min-width: 0;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 35px;
+
+    background: transparent;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 465px;
+}
+
+/* HEADING LOGIN */
+
+.login-heading {
+    margin-bottom: 20px;
+}
+
+.login-heading h2 {
+    color: #080808;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+}
+
+.login-heading h2 span {
+    color: #8215df;
+}
+
+.login-heading p {
+    margin-top: 7px;
+
+    color: #696969;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.65;
+}
+
+/* =====================================================
+   FORM LOGIN
+===================================================== */
+
+#formLogin {
+    width: 100%;
+}
+
+.login-input-group {
+    width: 100%;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    margin-bottom: 12px;
+
+    border: 2px solid #c8c8c8;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.login-input-group:focus-within {
+    border-color: #8215df;
+    box-shadow: 0 0 0 3px rgba(130, 21, 223, 0.08);
+}
+
+.login-input-group .input-icon {
+    flex: 0 0 52px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #999999;
+}
+
+.login-input-group .input-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.login-input-group input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 8px 0 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #333333;
+}
+
+.login-input-group input::placeholder {
+    color: #999999;
+    opacity: 1;
+}
+
+/* =====================================================
+   TOGGLE PASSWORD
+===================================================== */
+
+.toggle-password {
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #999999;
+    cursor: pointer;
+}
+
+.toggle-password svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.toggle-password:hover {
+    color: #8215df;
+}
+
+/* =====================================================
+   LUPA PASSWORD
+===================================================== */
+
+.forgot-password {
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -3px;
+    margin-bottom: 18px;
+}
+
+.forgot-password a {
+    color: #8215df;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    color: #6d0fc0;
+}
+
+/* =====================================================
+   PESAN STATUS
+===================================================== */
+
+.login-message {
+    display: none;
+    width: 100%;
+
+    padding: 9px 12px;
+    margin: 0 0 12px;
+
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.login-message.show {
+    display: block;
+}
+
+.login-message.error {
+    color: #b42318;
+    background: #fff0ef;
+    border: 1px solid #f5c2be;
+}
+
+.login-message.success {
+    color: #187344;
+    background: #eaf8f0;
+    border: 1px solid #b7e6c9;
+}
+
+/* =====================================================
+   BUTTON MASUK
+===================================================== */
+
+.btn-login {
+    width: 100%;
+    height: 51px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 21px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #8215df;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-login:hover {
+    background: #6d0fc0;
+    transform: translateY(-1px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================================
+   PEMBATAS
+===================================================== */
+
+.login-divider {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 20px 0 18px;
+}
+
+.login-divider span {
+    flex: 1;
+    height: 1.5px;
+    background: #c6baba;
+}
+
+.login-divider p {
+    color: #b8aaaa;
+    font-size: 13px;
+}
+
+/* =====================================================
+   GOOGLE DAN FACEBOOK
+===================================================== */
+
+.social-login {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 14px;
+}
+
+.social-login .btn-social {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 0 6px;
+
+    border: 2px solid #c8c8c8;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #222222;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: border-color 0.2s ease,
+                background 0.2s ease;
+}
+
+.social-login .btn-social:hover {
+    border-color: #8215df;
+    background: #fcf9ff;
+}
+
+.social-login .btn-social svg {
+    display: block !important;
+
+    width: 22px !important;
+    height: 22px !important;
+
+    min-width: 22px !important;
+    min-height: 22px !important;
+
+    max-width: 22px !important;
+    max-height: 22px !important;
+
+    flex: 0 0 22px !important;
+
+    object-fit: contain;
+    overflow: hidden;
+}
+
+.social-login .btn-social span {
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   LINK DAFTAR
+===================================================== */
+
+.register-link {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.register-link p {
+    color: #a0a0a0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.register-link a {
+    color: #8215df;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: #6d0fc0;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .login-illustration {
+        padding: 22px;
+    }
+
+    .login-logo img {
+        width: 135px;
+    }
+
+    .login-intro {
+        margin-top: 25px;
+    }
+
+    .login-intro h1 {
+        font-size: 29px;
+    }
+
+    .login-intro p {
+        font-size: 14px;
+    }
+
+    .login-form-section {
+        padding: 22px;
+    }
+
+    .login-form-wrapper {
+        max-width: 420px;
+    }
+
+    .login-heading h2 {
+        font-size: 26px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .login-illustration {
+        min-height: 245px;
+        padding: 18px 20px;
+    }
+
+    .login-logo img {
+        width: 125px;
+    }
+
+    .login-intro {
+        margin-top: 20px;
+    }
+
+    .login-intro h1 {
+        font-size: 24px;
+    }
+
+    .login-intro p {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .login-form-section {
+        min-height: auto;
+        padding: 26px 20px 35px;
+        background: #ffffff;
+    }
+
+    .login-form-wrapper {
+        max-width: 440px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .login-input-group {
+        height: 49px;
+    }
+
+    .login-input-group input {
+        font-size: 13px;
+    }
+
+    .btn-login {
+        height: 49px;
+        font-size: 16px;
+    }
+
+    .social-login {
+        gap: 9px;
+    }
+
+    .social-login .btn-social {
+        height: 45px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .social-login .btn-social svg {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        min-height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex-basis: 20px !important;
+    }
+
+    .register-link p {
+        font-size: 12px;
+    }
+}
+
+/* =====================================================
+   MOBILE KECIL
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .login-form-section {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .login-heading h2 {
+        font-size: 22px;
+    }
+
+    .login-intro h1 {
+        font-size: 21px;
+    }
+
+    .social-login .btn-social {
+        font-size: 11px;
+        gap: 4px;
+    }
+}

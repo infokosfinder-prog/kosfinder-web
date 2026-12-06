@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Temukan kos sesuai lokasi, anggaran, dan fasilitas yang kamu butuhkan bersama KosFinder.">
+    <title>Cari Kos | KosFinder</title>
+
+    <link rel="icon" href="assets/logo-kosfinder.png">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/search.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="search-page">
+
+    <!-- NAVBAR GLOBAL: SAMA DENGAN BERANDA -->
+    
+<!-- HEADER -->
+<header class="site-header">
+
+    <!-- LOGO -->
+    <a class="brand brand-image" href="index.html" aria-label="KosFinder Beranda">
+        <img src="assets/logo-kosfinder.png" alt="KosFinder">
+    </a>
+
+    <!-- MOBILE MENU -->
+    <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- NAVIGASI -->
+    <nav class="main-nav" id="mainNav">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link active" href="search.html">Cari Kos</a>
+        <a class="nav-link" href="pages/tentang-kami.html">Tentang Kami</a>
+        <a class="nav-link" href="contact.html">Kontak</a>
+    </nav>
+
+    <!-- HEADER ACTIONS -->
+    <div class="header-actions">
+
+        <!-- FAVORITE -->
+        <a class="favorite-link" href="pages/favorite.html">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="22" height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+            <span>Favorite</span>
+        </a>
+
+        <!-- NOTIFIKASI -->
+        <div class="notification-wrap">
+
+            <button class="icon-button" id="notificationButton" aria-label="Notifikasi" aria-expanded="false">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+                </svg>
+                <i class="notification-dot"></i>
+            </button>
+
+            <div class="notification-panel" id="notificationPanel" hidden>
+
+                <div class="notification-head">
+                    <b>Notifikasi</b>
+                    <span class="new-label">2 baru</span>
+                </div>
+
+                <div class="notification-item">
+                    <span class="notif-symbol">⌂</span>
+                    <div>
+                        <b>Selamat datang di KosFinder!</b>
+                        <p>Temukan kos yang sesuai dengan kebutuhanmu.</p>
+                        <small>Baru saja</small>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <span class="notif-symbol">✦</span>
+                    <div>
+                        <b>Coba fitur Smart Match</b>
+                        <p>Dapatkan rekomendasi kos berdasarkan preferensimu.</p>
+                        <small>Hari ini</small>
+                    </div>
+                </div>
+
+                <a class="all-notifications" href="pages/notifikasi.html">
+                    Lihat semua notifikasi →
+                </a>
+
+            </div>
+        </div>
+
+        <!-- TOMBOL MASUK / KELUAR -->
+        <a href="login.html" class="login-button" id="authButton">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+            </svg>
+
+            <span id="authButtonText">Masuk</span>
+
+        </a>
+
+    </div>
+</header>
+
+
+
+    <!-- HERO -->
+    <section class="search-hero">
+
+        <div class="search-hero-content">
+
+            <div class="hero-label">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="6.8"/>
+                    <path d="m16 16 5 5"/>
+                </svg>
+                Cari Kos
+            </div>
+
+            <h1>Jelajahi Pilihan Kos<br>yang Sesuai untukmu</h1>
+
+            <p>
+                Temukan berbagai pilihan kos berdasarkan lokasi,<br>
+                anggaran, dan fasilitas yang kamu butuhkan
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- AREA PENCARIAN -->
+    <main class="search-main">
+
+        <!-- SIDEBAR FILTER -->
+        <aside class="filter-sidebar" id="filterSidebar">
+
+            <div class="filter-heading">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/>
+                </svg>
+                <h2>Filter Pencarian</h2>
+            </div>
+
+            <form id="searchFilterForm">
+
+                <!-- LOKASI -->
+                <div class="filter-section">
+
+                    <label class="filter-section-title" for="locationInput">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                        Lokasi Kos yang Diinginkan
+                    </label>
+
+                    <div class="location-input-wrap">
+                        <input type="text" id="locationInput"
+                            placeholder="Contoh: Kampus UNG"
+                            autocomplete="off">
+
+                        <div class="location-suggestions" id="locationSuggestions"></div>
+                    </div>
+
+                    <small class="location-help" id="locationHelp">
+                        Masukkan kampus, kantor, atau lokasi tujuan.
+                    </small>
+
+                </div>
+
+
+                <!-- HARGA -->
+                <div class="filter-section price-filter">
+
+                    <div class="filter-label-row">
+                        <strong>Rentang Harga</strong>
+                        <span>(per bulan)</span>
+                    </div>
+
+                    <div class="price-range-labels">
+                        <span id="minPriceLabel">Rp500.000</span>
+                        <span>-</span>
+                        <span id="maxPriceLabel">Rp1.000.000</span>
+                    </div>
+
+                    <div class="price-range-controls">
+
+                        <input type="range" id="minPrice"
+                            min="0" max="5000000"
+                            step="50000" value="500000"
+                            aria-label="Harga minimum">
+
+                        <input type="range" id="maxPrice"
+                            min="0" max="5000000"
+                            step="50000" value="1000000"
+                            aria-label="Harga maksimum">
+
+                    </div>
+                </div>
+
+
+                <!-- JARAK -->
+                <div class="filter-section">
+
+                    <label class="filter-section-title" for="maxDistance">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="5" r="2"/>
+                            <path d="m10 8-2 5 4 2 2 5M8 13l-4 3M12 15l4-4 4 1"/>
+                        </svg>
+                        Jarak Maksimal
+                    </label>
+
+                    <select id="maxDistance">
+                        <option value="1">Kurang dari 1 km</option>
+                        <option value="2">Kurang dari 2 km</option>
+                        <option value="3">Kurang dari 3 km</option>
+                        <option value="5">Kurang dari 5 km</option>
+                        <option value="10">Kurang dari 10 km</option>
+                        <option value="all">Tidak dibatasi</option>
+                    </select>
+
+                </div>
+
+
+                <!-- FASILITAS -->
+                <div class="filter-section">
+
+                    <div class="filter-section-title">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 11 12 3l9 8"/>
+                            <path d="M5 9v12h14V9M9 21v-7h6v7"/>
+                            <path d="M19 3v5M16.5 5.5h5"/>
+                        </svg>
+                        Fasilitas
+                    </div>
+
+                    <div class="facility-list" id="facilityList">
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="Wi-Fi">
+                            <span class="custom-checkbox"></span>
+                            Wi-Fi
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="Kamar Mandi Dalam">
+                            <span class="custom-checkbox"></span>
+                            Kamar Mandi Dalam
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="AC">
+                            <span class="custom-checkbox"></span>
+                            AC
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="Parkir">
+                            <span class="custom-checkbox"></span>
+                            Parkir
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="Dapur">
+                            <span class="custom-checkbox"></span>
+                            Dapur
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" value="Laundry">
+                            <span class="custom-checkbox"></span>
+                            Laundry
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <!-- TOMBOL FILTER -->
+                <div class="filter-actions">
+
+                    <button type="submit" class="apply-filter-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/>
+                        </svg>
+                        Terapkan Filter
+                    </button>
+
+                    <button type="button" class="reset-filter-btn" id="resetFilterBtn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 7v5h5M4 12a8 8 0 1 0 2-5"/>
+                            <path d="m9 10 3 2 3-2"/>
+                        </svg>
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+        </aside>
+
+
+        <!-- HASIL PENCARIAN -->
+        <section class="search-results">
+
+            <div class="results-header">
+
+                <div>
+                    <h2>Hasil Pencarian</h2>
+                    <p id="resultsDescription">Memuat data kos...</p>
+                </div>
+
+                <div class="results-controls">
+
+                    <button type="button" class="mobile-filter-btn" id="mobileFilterBtn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/>
+                        </svg>
+                        Filter
+                    </button>
+
+                    <select id="sortResults" aria-label="Urutkan hasil pencarian">
+                        <option value="default">Urutan Terbaru</option>
+                        <option value="price-asc">Harga Termurah</option>
+                        <option value="price-desc">Harga Termahal</option>
+                        <option value="distance">Jarak Terdekat</option>
+                    </select>
+
+                </div>
+            </div>
+
+
+            <!-- STATUS -->
+            <div class="search-status" id="searchStatus" hidden></div>
+
+
+            <!-- DAFTAR KOS -->
+            <div class="kos-results-list" id="kosResultsList">
+
+                <div class="search-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Sedang memuat data kos...</p>
+                </div>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="search-pagination" id="searchPagination" hidden>
+
+                <button type="button" id="previousPage"
+                    aria-label="Halaman sebelumnya">‹</button>
+
+                <div id="paginationNumbers"></div>
+
+                <button type="button" id="nextPage"
+                    aria-label="Halaman berikutnya">›</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SMART MATCH BANNER -->
+    <section class="smart-match-banner">
+
+        <div class="smart-match-content">
+
+            <div class="smart-match-text">
+                <h2>Belum Menemukan yang Cocok?</h2>
+                <p>
+                    Coba gunakan fitur Smart Match untuk mendapatkan<br>
+                    rekomendasi kos paling sesuai dengan preferensimu.
+                </p>
+            </div>
+
+            <a href="pages/smart-match.html" class="smart-match-button">
+                <span class="smart-wand-icon">✦</span>
+                Coba Smart Match Sekarang
+                <span class="smart-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="search-footer">
+
+        <a href="index.html" class="footer-brand brand-image">
+            <img src="assets/logo-kosfinder.png" alt="KosFinder">
+        </a>
+
+        <div class="footer-links">
+            <a href="pages/tentang-kami.html">Tentang Kami</a>
+            <a href="#">Ketentuan</a>
+            <a href="contact.html">Bantuan</a>
+        </div>
+
+        <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="X">𝕏</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Instagram">◎</a>
+        </div>
+
+        <p class="footer-copyright">
+            © 2026 Kos Finder. Hak cipta dilindungi.
+        </p>
+
+    </footer>
+
+
+    <!-- MODAL DETAIL KOS -->
+    <div class="kos-detail-overlay" id="kosDetailOverlay" hidden>
+
+        <div class="kos-detail-modal" role="dialog"
+            aria-modal="true" aria-labelledby="detailKosName">
+
+            <button type="button" class="detail-close-btn"
+                id="closeDetailBtn" aria-label="Tutup">×</button>
+
+            <div id="kosDetailContent">
+                <!-- Konten detail diisi JavaScript -->
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="search-toast" id="searchToast"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/search.js"></script>
+
+</body>
+</html>

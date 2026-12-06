@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tambah Kos | KosFinder Admin</title>
+
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          crossorigin="">
+
+    <link rel="stylesheet" href="css/tambah-kos.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <!-- SIDEBAR KOSFINDER -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-sidebar-logo">
+            <a href="admin.html" aria-label="KosFinder Dashboard">
+                <img src="assets/logo-kosfinder.png" alt="Logo KosFinder">
+            </a>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <p class="admin-menu-label">MENU UTAMA</p>
+
+            <a href="admin.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="data-kos.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Data Kos</span>
+            </a>
+
+            <a href="tambah-kos.html" class="admin-nav-link active">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <span>Tambah Kos</span>
+            </a>
+
+            <a href="pengguna.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="10" cy="7" r="4"/>
+                    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Pengguna</span>
+            </a>
+
+            <div class="admin-nav-divider"></div>
+
+            <p class="admin-menu-label">LAINNYA</p>
+
+            <a href="pengaturan.html" class="admin-nav-link">
+                
+<svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true">
+    <path d="M4 7h6"/>
+    <path d="M14 7h6"/>
+    <path d="M4 17h10"/>
+    <path d="M18 17h2"/>
+    <circle cx="12" cy="7" r="2"/>
+    <circle cx="16" cy="17" r="2"/>
+</svg>
+
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-decoration" aria-hidden="true"></div>
+
+        <div class="admin-sidebar-footer">
+            <strong>KosFinder Admin</strong>
+            <p>Kelola data kos dengan mudah</p>
+            <span>© 2026 KosFinder</span>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="admin-main">
+
+        
+<header class="kf-topbar">
+    <h1 class="kf-page-title">Tambah Kos</h1>
+
+    <div class="kf-topbar-right">
+        <button type="button" class="kf-notification" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+            <span class="kf-notification-dot"></span>
+        </button>
+
+        <button type="button"
+                class="kf-admin-profile"
+                id="profileToggle"
+                aria-expanded="false"
+                aria-controls="profileModal">
+            <div class="kf-avatar" id="adminAvatar">A</div>
+            <div class="kf-profile-text">
+                <strong id="adminName">Admin</strong>
+                <span>Administrator</span>
+            </div>
+            <svg class="kf-chevron" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8">
+                <path d="m7 10 5 5 5-5"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+
+        <main class="admin-content">
+
+            <section class="page-heading">
+
+                <div>
+                    <p class="page-eyebrow">KOSFINDER ADMINISTRATION</p>
+
+                    <h1>Tambah Data Kos</h1>
+
+                    <p class="page-description">
+                        Masukkan informasi kos secara lengkap dan akurat
+                        agar dapat ditampilkan kepada pengguna KosFinder.
+                    </p>
+                </div>
+
+                <a href="data-kos.html" class="back-button">
+                    <span>←</span>
+                    Kembali ke Data Kos
+                </a>
+
+            </section>
+
+            <form id="formTambahKos" class="kos-form">
+
+                <!-- 01 INFORMASI UTAMA -->
+                <section class="form-section">
+
+                    <div class="form-section-heading">
+                        <div class="section-number">01</div>
+
+                        <div>
+                            <h2>Informasi Utama Kos</h2>
+                            <p>Masukkan identitas dan informasi dasar kos.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="namaKos">
+                                Nama Kos <span class="required">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="namaKos"
+                                   name="nama_kos"
+                                   placeholder="Masukkan nama kos"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="hargaKos">
+                                Harga per Bulan <span class="required">*</span>
+                            </label>
+
+                            <div class="input-with-prefix">
+                                <span>Rp</span>
+
+                                <input type="number"
+                                       id="hargaKos"
+                                       name="harga"
+                                       placeholder="Contoh: 600000"
+                                       min="0"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="luasKamar">Luas Kamar</label>
+
+                            <div class="input-with-suffix">
+                                <input type="number"
+                                       id="luasKamar"
+                                       name="luas_kamar"
+                                       placeholder="Contoh: 16"
+                                       min="0"
+                                       step="0.01">
+
+                                <span>m²</span>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="alamatKos">
+                                Alamat Lengkap <span class="required">*</span>
+                            </label>
+
+                            <textarea id="alamatKos"
+                                      name="alamat"
+                                      rows="3"
+                                      placeholder="Masukkan alamat lengkap kos..."
+                                      required></textarea>
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="deskripsiKos">Deskripsi Kos</label>
+
+                            <textarea id="deskripsiKos"
+                                      name="deskripsi"
+                                      rows="5"
+                                      placeholder="Jelaskan kondisi kamar, lingkungan, aturan kos, dan informasi lainnya..."></textarea>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 02 LOKASI KOS -->
+                <section class="form-section">
+
+                    <div class="form-section-heading">
+                        <div class="section-number">02</div>
+
+                        <div>
+                            <h2>Lokasi Kos</h2>
+                            <p>Masukkan koordinat lokasi kos secara manual.</p>
+                        </div>
+                    </div>
+
+                    <div class="location-intro">
+
+                        <p>
+                            Isi latitude dan longitude berdasarkan koordinat
+                            lokasi bangunan kos di Google Maps.
+                        </p>
+
+                        <p>
+                            Setelah kedua koordinat dimasukkan, peta akan
+                            menampilkan titik lokasi secara otomatis.
+                        </p>
+
+                    </div>
+
+                    <div class="location-coordinate-grid">
+
+                        <div class="form-group">
+
+                            <label for="latitudeKos">
+                                Latitude <span class="required">*</span>
+                            </label>
+
+                            <input type="number"
+                                   id="latitudeKos"
+                                   name="latitude"
+                                   step="any"
+                                   min="-90"
+                                   max="90"
+                                   placeholder="Contoh: 0.5517325"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="longitudeKos">
+                                Longitude <span class="required">*</span>
+                            </label>
+
+                            <input type="number"
+                                   id="longitudeKos"
+                                   name="longitude"
+                                   step="any"
+                                   min="-180"
+                                   max="180"
+                                   placeholder="Contoh: 123.1322217"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="location-map-toolbar">
+
+                        <div class="location-map-heading">
+
+                            <span class="location-map-icon">⌖</span>
+
+                            <div>
+                                <strong>Pratinjau Lokasi Kos</strong>
+
+                                <small>
+                                    Titik peta mengikuti koordinat yang kamu masukkan.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <span class="map-preview-label">Pratinjau</span>
+
+                    </div>
+
+                    <div id="locationMap"
+                         class="location-map"
+                         aria-label="Pratinjau lokasi kos"></div>
+
+                    <div class="form-note location-note">
+                        <span>ⓘ</span>
+
+                        Pastikan latitude dan longitude sesuai dengan titik
+                        bangunan kos yang sebenarnya.
+                    </div>
+
+                </section>
+
+                <!-- 03 FASILITAS -->
+                <section class="form-section">
+
+                    <div class="form-section-heading">
+                        <div class="section-number">03</div>
+
+                        <div>
+                            <h2>Fasilitas Kos</h2>
+                            <p>Pilih fasilitas yang benar-benar tersedia di kos.</p>
+                        </div>
+                    </div>
+
+                    <div class="facility-grid">
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="Kamar Mandi Dalam">
+                            <span class="custom-checkbox"></span>
+                            <span>Kamar Mandi Dalam</span>
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="Wi-Fi">
+                            <span class="custom-checkbox"></span>
+                            <span>Wi-Fi</span>
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="Dapur">
+                            <span class="custom-checkbox"></span>
+                            <span>Dapur</span>
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="Laundry">
+                            <span class="custom-checkbox"></span>
+                            <span>Laundry</span>
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="Parkir">
+                            <span class="custom-checkbox"></span>
+                            <span>Parkir</span>
+                        </label>
+
+                        <label class="facility-option">
+                            <input type="checkbox" name="fasilitas" value="AC">
+                            <span class="custom-checkbox"></span>
+                            <span>AC</span>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- 04 FOTO KOS -->
+                <section class="form-section">
+
+                    <div class="form-section-heading">
+                        <div class="section-number">04</div>
+
+                        <div>
+                            <h2>Foto Kos</h2>
+                            <p>Unggah foto kamar dan lingkungan kos.</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+
+                        <input type="file"
+                               id="fotoKos"
+                               name="foto_kos"
+                               accept="image/jpeg,image/png,image/webp"
+                               multiple>
+
+                        <div class="upload-content">
+
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+
+                                    <path d="M12 16V4"></path>
+                                    <path d="m7 9 5-5 5 5"></path>
+                                    <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"></path>
+
+                                </svg>
+                            </div>
+
+                            <h3>Pilih Foto Kos</h3>
+
+                            <p>Klik area ini untuk memilih foto dari perangkat.</p>
+
+                            <span>Format JPG, PNG, atau WEBP</span>
+
+                        </div>
+
+                    </div>
+
+                    <div id="previewFoto" class="photo-preview"></div>
+
+                    <p class="form-note">
+                        Foto pertama yang dipilih akan menjadi foto utama kos.
+                    </p>
+
+                </section>
+
+                <!-- 05 STATUS -->
+                <section class="form-section">
+
+                    <div class="form-section-heading">
+                        <div class="section-number">05</div>
+
+                        <div>
+                            <h2>Status Publikasi</h2>
+                            <p>Tentukan apakah data kos langsung ditampilkan kepada pengguna.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group status-group">
+
+                        <label for="statusKos">Status Data Kos</label>
+
+                        <select id="statusKos" name="status">
+                            <option value="draft">Simpan sebagai Draft</option>
+                            <option value="published">Publikasikan Sekarang</option>
+                        </select>
+
+                        <small>
+                            Draft hanya dapat dikelola Admin dan tidak
+                            ditampilkan pada halaman pencarian pengguna.
+                        </small>
+
+                    </div>
+
+                </section>
+
+                <!-- TOMBOL AKSI -->
+                <div class="form-actions">
+
+                    <a href="data-kos.html" class="button-cancel">Batal</a>
+
+                    <button type="reset" class="button-reset">
+                        Reset Form
+                    </button>
+
+                    <button type="submit"
+                            class="button-submit"
+                            id="btnSimpanKos">
+
+                        <span>+</span>
+                        Simpan Data Kos
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+        <footer class="admin-page-footer">
+            <span>© 2026 KosFinder. Hak cipta dilindungi.</span>
+            <strong>Admin Panel</strong>
+        </footer>
+
+    </div>
+</div>
+
+
+<!-- PROFILE OVERLAY -->
+<div class="profile-overlay" id="profileOverlay"></div>
+
+<!-- PROFILE MODAL -->
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="profile-modal-header">
+        <div>
+            <span class="profile-eyebrow">AKUN ADMIN</span>
+            <h3 id="profileTitle">Profil Pengguna</h3>
+        </div>
+        <button type="button" class="profile-close" id="profileClose" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="profile-user-info">
+        <div class="profile-avatar-large" id="profileAvatar">A</div>
+        <div>
+            <strong id="profileName">Admin</strong>
+            <span id="profileEmail">Email tidak tersedia</span>
+        </div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <button type="button" class="profile-logout" id="logoutButton">
+        <span>↪</span> Logout
+    </button>
+
+    <p class="profile-note">Keluar dari akun administrator KosFinder.</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        crossorigin=""></script>
+
+<script type="module" src="js/tambah-kos.js"></script>
+<script type="module" src="js/notifikasi.js"></script>
+
+</body>
+</html>

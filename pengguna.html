@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman pengelolaan pengguna KosFinder Admin.">
+
+    <title>Pengguna | KosFinder Admin</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS BERSAMA -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- CSS KHUSUS HALAMAN PENGGUNA -->
+    <link rel="stylesheet" href="css/pengguna.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-sidebar-logo">
+            <a href="admin.html" aria-label="KosFinder Dashboard">
+                <img src="assets/logo-kosfinder.png" alt="Logo KosFinder">
+            </a>
+        </div>
+
+        <nav class="admin-navigation" aria-label="Navigasi admin">
+
+            <p class="admin-menu-label">MENU UTAMA</p>
+
+            <a href="admin.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="data-kos.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Data Kos</span>
+            </a>
+
+            <a href="tambah-kos.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <span>Tambah Kos</span>
+            </a>
+
+            <a href="pengguna.html" class="admin-nav-link active" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="10" cy="7" r="4"/>
+                    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Pengguna</span>
+            </a>
+
+            <div class="admin-nav-divider"></div>
+
+            <p class="admin-menu-label other-label">LAINNYA</p>
+
+            <a href="pengaturan.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h6M14 7h6M4 17h10M18 17h2"/>
+                    <circle cx="12" cy="7" r="2"/>
+                    <circle cx="16" cy="17" r="2"/>
+                </svg>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-decoration" aria-hidden="true"></div>
+
+        <div class="admin-sidebar-footer">
+            <strong>KosFinder Admin</strong>
+            <p>Kelola data kos dengan mudah</p>
+            <span>© 2026 KosFinder</span>
+        </div>
+
+    </aside>
+
+    <div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
+
+    <!-- ================= AREA UTAMA ================= -->
+    <div class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="kf-topbar">
+
+            <button
+                class="mobile-menu-toggle"
+                id="mobileMenuToggle"
+                type="button"
+                aria-label="Buka menu navigasi">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+
+            </button>
+
+            <h1 class="kf-page-title">Pengguna</h1>
+
+            <div class="kf-topbar-right">
+
+                <button type="button" class="kf-notification" aria-label="Notifikasi">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+                    <span class="kf-notification-dot"></span>
+                </button>
+
+                <button
+                    type="button"
+                    class="kf-admin-profile"
+                    id="profileToggle"
+                    aria-expanded="false"
+                    aria-controls="profileModal">
+
+                    <div class="kf-avatar" id="adminAvatar">A</div>
+
+                    <div class="kf-profile-text">
+                        <strong id="adminName">Admin</strong>
+                        <span>Administrator</span>
+                    </div>
+
+                    <svg class="kf-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m7 10 5 5 5-5"/>
+                    </svg>
+
+                </button>
+
+            </div>
+        </header>
+
+
+        <!-- ================= KONTEN PENGGUNA ================= -->
+        <main class="admin-content">
+
+            <!-- JUDUL HALAMAN -->
+            <section class="page-hero">
+
+                <div class="page-hero-copy">
+
+                    <span class="page-eyebrow">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="10" cy="7" r="4"/>
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        KELOLA PENGGUNA
+                    </span>
+
+                    <h2>Data <span>Pengguna</span></h2>
+
+                    <p>
+                        Lihat dan kelola akun yang terdaftar di KosFinder.
+                    </p>
+
+                </div>
+
+                <div class="hero-city" aria-hidden="true">
+                    <div class="city-cloud cloud-one"></div>
+                    <div class="city-cloud cloud-two"></div>
+                    <div class="city-building building-one"></div>
+                    <div class="city-building building-two"></div>
+                    <div class="city-building building-three"></div>
+                    <div class="city-tree tree-one"></div>
+                    <div class="city-tree tree-two"></div>
+                    <div class="city-ground"></div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= STATISTIK ================= -->
+            <section class="stats-grid" aria-label="Ringkasan pengguna">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon total-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="10" cy="7" r="4"/>
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p>Total Akun</p>
+                        <strong id="totalUsers">—</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon admin-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p>Administrator</p>
+                        <strong id="adminUsers">—</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon member-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="10" cy="7" r="4"/>
+                            <path d="M20 8v6M17 11h6"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p>Pengguna</p>
+                        <strong id="regularUsers">—</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================= TABEL PENGGUNA ================= -->
+            <section class="users-panel">
+
+                <div class="toolbar">
+
+                    <label class="search-box" for="searchUsers">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m20 20-4-4"/>
+                        </svg>
+
+                        <input
+                            id="searchUsers"
+                            type="search"
+                            placeholder="Cari berdasarkan ID pengguna..."
+                            autocomplete="off">
+
+                    </label>
+
+
+                    <label class="filter-box" for="roleFilter">
+
+                        <select id="roleFilter">
+                            <option value="all">Semua Peran</option>
+                            <option value="admin">Administrator</option>
+                            <option value="user">Pengguna</option>
+                        </select>
+
+                    </label>
+
+
+                    <button type="button" class="export-button" id="exportUsers">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>
+                        </svg>
+
+                        Export Data
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABEL -->
+                <div class="table-scroll">
+
+                    <table class="users-table">
+
+                        <thead>
+                            <tr>
+                                <th class="number-col">No.</th>
+                                <th>ID Pengguna</th>
+                                <th>Peran Akun</th>
+                                <th class="action-col">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="4" class="table-message">
+                                    Memuat data pengguna...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                <div class="table-footer">
+
+                    <p id="paginationInfo">Memuat data...</p>
+
+                    <div
+                        class="pagination"
+                        id="paginationButtons"
+                        aria-label="Navigasi halaman">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERT -->
+            <div
+                class="page-alert"
+                id="pageAlert"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL DETAIL AKUN ================= -->
+<div class="modal-backdrop" id="userModal" hidden>
+
+    <section
+        class="user-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="userModalTitle">
+
+        <div class="modal-heading">
+
+            <div>
+                <span class="modal-kicker">INFORMASI AKUN</span>
+                <h2 id="userModalTitle">Detail Pengguna</h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeUserModal"
+                aria-label="Tutup">
+                &times;
+            </button>
+
+        </div>
+
+        <div id="userModalContent"></div>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="copyUserId">
+                Salin ID Pengguna
+            </button>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="doneUserModal">
+                Tutup
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ================= PANEL PROFIL ADMIN ================= -->
+<div class="profile-overlay" id="profileOverlay"></div>
+
+<div
+    class="profile-modal"
+    id="profileModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profileTitle">
+
+    <div class="profile-modal-header">
+
+        <div>
+            <span class="profile-eyebrow">AKUN ADMIN</span>
+            <h3 id="profileTitle">Profil Pengguna</h3>
+        </div>
+
+        <button
+            type="button"
+            class="profile-close"
+            id="profileClose"
+            aria-label="Tutup">
+            &times;
+        </button>
+
+    </div>
+
+
+    <div class="profile-user-info">
+
+        <div class="profile-avatar-large" id="profileAvatar">A</div>
+
+        <div>
+            <strong id="profileName">Admin</strong>
+            <span id="profileEmail">Email tidak tersedia</span>
+        </div>
+
+    </div>
+
+
+    <div class="profile-divider"></div>
+
+
+    <button
+        type="button"
+        class="profile-logout"
+        id="logoutButton">
+
+        <span aria-hidden="true">↪</span>
+        Logout
+
+    </button>
+
+    <p class="profile-note">
+        Keluar dari akun administrator KosFinder.
+    </p>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script type="module" src="js/pengguna.js"></script>
+<script type="module" src="js/notifikasi.js"></script>
+
+</body>
+</html>

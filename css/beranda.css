@@ -1,0 +1,805 @@
+/* =========================================================
+   1. HERO SECTION
+   Bagian banner utama, foto kamar, judul, dan pencarian
+   ========================================================= */
+
+.hero {
+    height: clamp(400px, 34.5vw, 505px);
+    position: relative;
+    overflow: hidden;
+    background: #452276;
+    color: #fff;
+}
+
+/* Background foto kamar */
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/hero-bedroom.png");
+    background-size: cover;
+    background-position: center center;
+}
+
+/* Lapisan gradasi tambahan */
+
+.hero-shade {
+    display: none;
+}
+
+/* Konten utama hero */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: clamp(42px, 3.5vw, 60px) 4.8%;
+    max-width: 750px;
+}
+
+/* Label kecil di atas judul */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eee1ff;
+    color: #382064;
+    border-radius: 25px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.eyebrow span {
+    font-size: 20px;
+    color: #7136c4;
+}
+
+/* Judul utama */
+
+.hero h1 {
+    font-size: clamp(42px, 4.4vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -2.3px;
+    margin: 25px 0 12px;
+    font-weight: 800;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: #dfc9ff;
+}
+
+/* Deskripsi hero */
+
+.hero-content > p {
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.6;
+    margin: 0 0 35px;
+}
+
+/* Form pencarian */
+
+.hero-search {
+    width: min(535px, 100%);
+    height: 57px;
+    background: #fff;
+    border-radius: 35px;
+    padding: 7px 8px 7px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    box-shadow: 0 8px 24px #21103d25;
+}
+
+/* Ikon lokasi */
+
+/* Ikon lokasi pada kolom pencarian */
+
+.search-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    color: #8c87a7;
+    transform: none;
+}
+
+.search-pin svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Input pencarian */
+
+.hero-search input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    color: #312747;
+    font-size: 13px;
+}
+
+.hero-search input::placeholder {
+    color: #77728a;
+}
+
+/* Tombol pencarian */
+
+.hero-search button {
+    border: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #5d2ab5;
+    color: #fff;
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hero-search button:hover {
+    background: #3d167e;
+    transform: scale(1.05);
+}
+
+.hero-search button svg {
+    width: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Pesan validasi pencarian */
+
+.search-hint {
+    font-size: 12px !important;
+    margin: 7px 0 0 18px !important;
+    min-height: 16px;
+}
+
+/* Gelombang dekorasi bagian bawah hero */
+
+.hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 75px;
+
+    background: linear-gradient(
+        100deg,
+        #a85cdb,
+        #6932b2 65%,
+        #bd78ff
+    );
+
+    clip-path: polygon(
+        0 8%,
+        13% 80%,
+        27% 94%,
+        42% 62%,
+        52% 55%,
+        65% 100%,
+        82% 95%,
+        100% 35%,
+        100% 100%,
+        0 100%
+    );
+
+    opacity: 0.9;
+}
+
+
+/* =========================================================
+   2. FITUR UNGGULAN
+   Bagian kartu Smart Match dan Kos Map
+   ========================================================= */
+
+.features-section {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 48px 4.5% 52px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 3.3vw, 48px);
+}
+
+/* Tampilan dasar kartu fitur */
+
+.feature-card {
+    position: relative;
+    min-height: 380px;
+
+    border: 1px solid #d9c5ff;
+    border-radius: 25px;
+    padding: 22px 24px 24px 28px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        130deg,
+        #fff 5%,
+        #fdfcff 68%,
+        #f1e8ff
+    );
+
+    box-shadow: 0 4px 12px #54249a0b;
+}
+
+/* Efek cahaya ungu di dalam kartu */
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+    background: #eee4ff;
+    filter: blur(55px);
+
+    right: -70px;
+    bottom: -130px;
+
+    opacity: 0.75;
+}
+
+/* Bagian atas kartu fitur */
+
+.feature-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* Kotak ikon fitur */
+
+.feature-icon {
+    width: 108px;
+    height: 108px;
+    flex: none;
+
+    border-radius: 18px;
+    background: #e2d1ff;
+
+    display: grid;
+    place-items: center;
+
+    color: #5d26b4;
+}
+
+/* Ikon Smart Match */
+
+.smart-icon {
+    padding: 8px;
+}
+
+.smart-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Ikon Kos Map */
+
+.map-icon {
+    background: #eadcff;
+}
+
+.map-icon img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+}
+
+/* Judul kartu fitur */
+
+.feature-top h2 {
+    font-size: clamp(23px, 2.1vw, 29px);
+    margin: 0 0 4px;
+    letter-spacing: -0.8px;
+}
+
+.feature-top h2 span {
+    color: #7136ce;
+}
+
+/* Deskripsi kartu fitur */
+
+.feature-top p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 550;
+}
+
+/* Daftar manfaat fitur */
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+
+    position: relative;
+    z-index: 3;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 14px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Lingkaran centang */
+
+.feature-list li span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+
+    background: #6730c3;
+    color: #fff;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 13px;
+    flex: none;
+}
+
+/* Ilustrasi laptop dan peta */
+
+.feature-art {
+    position: absolute;
+    z-index: 1;
+
+    object-fit: contain;
+    border-radius: 12px;
+
+    mix-blend-mode: normal;
+    opacity: 1;
+}
+
+/* Ilustrasi laptop Smart Match */
+
+.laptop-art {
+    width: 48%;
+    height: 55%;
+
+    right: -1%;
+    bottom: 4%;
+
+    object-position: center;
+}
+
+/* Ilustrasi peta Kos Map */
+
+.map-art {
+    width: 46%;
+    height: 54%;
+
+    right: -1%;
+    bottom: 3%;
+
+    object-position: center;
+}
+
+/* Tombol pada kartu fitur */
+
+.primary-cta {
+    position: absolute;
+    z-index: 4;
+
+    left: 28px;
+    bottom: 25px;
+
+    width: 235px;
+    max-width: 48%;
+    height: 51px;
+
+    background: #5928ad;
+    color: #fff;
+
+    border-radius: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    transition: 0.2s;
+}
+
+.primary-cta:hover {
+    background: #431b8c;
+    transform: translateY(-2px);
+}
+
+.primary-cta span {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   3. SMART MATCH BANNER
+   Banner ajakan di bagian bawah halaman
+   ========================================================= */
+
+.smart-banner {
+    height: 250px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    padding: 25px 3.2%;
+
+    color: #fff;
+
+    background: radial-gradient(
+        circle at 12% 10%,
+        #c47af0 0,
+        transparent 34%
+    ),
+    linear-gradient(
+        105deg,
+        #9c4fd1,
+        #4c1b9e 90%
+    );
+}
+
+/* Gambar gedung sebagai latar banner */
+
+.banner-building {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../assets/building-banner.png");
+    background-size: cover;
+    background-position: center center;
+
+    mix-blend-mode: normal;
+    opacity: 1;
+}
+
+/* Konten teks banner */
+
+.banner-copy {
+    position: relative;
+    margin-left: 32%;
+    flex: 1;
+}
+
+.banner-copy h2 {
+    font-size: clamp(25px, 2.8vw, 36px);
+    margin: 0 0 12px;
+    letter-spacing: -0.7px;
+}
+
+.banner-copy p {
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Tombol banner */
+
+.banner-button {
+    position: relative;
+    flex: none;
+
+    background: #fff;
+    color: #32145f;
+
+    padding: 12px 22px;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    transition: 0.2s;
+}
+
+.banner-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #21103d33;
+}
+
+.banner-button span {
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   4. RESPONSIVE TABLET
+   Pengaturan tampilan layar maksimal 900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    /* Hero */
+
+    .hero {
+        height: 440px;
+    }
+
+    /* Kartu fitur */
+
+    .features-section {
+        padding: 35px 3%;
+        gap: 18px;
+    }
+
+    .feature-card {
+        padding: 20px;
+        min-height: 360px;
+    }
+
+    .feature-icon {
+        width: 78px;
+        height: 78px;
+    }
+
+    .feature-top p {
+        font-size: 12px;
+    }
+
+    .feature-list li {
+        font-size: 11px;
+    }
+
+    .primary-cta {
+        left: 20px;
+        bottom: 20px;
+        width: 190px;
+    }
+
+    /* Banner */
+
+    .banner-copy {
+        margin-left: 29%;
+    }
+
+    .banner-copy p {
+        font-size: 14px;
+    }
+
+    .banner-button {
+        padding: 11px 15px;
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   5. RESPONSIVE MOBILE
+   Pengaturan tampilan layar maksimal 650px
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Hero */
+
+    .hero {
+        height: 510px;
+    }
+
+    .hero-photo {
+        inset: 0;
+        background-position: center center;
+        opacity: 1;
+    }
+
+    .hero-shade {
+        display: none;
+    }
+
+    .hero-content {
+        padding: 48px 22px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+        margin-top: 24px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .hero-search {
+        height: 54px;
+    }
+
+    /* Kartu fitur */
+
+    .features-section {
+        grid-template-columns: 1fr;
+        padding: 28px 16px;
+        gap: 18px;
+    }
+
+    .feature-card {
+        min-height: 365px;
+        padding: 19px 18px;
+    }
+
+    .feature-top {
+        gap: 13px;
+    }
+
+    .feature-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 15px;
+    }
+
+    .feature-top h2 {
+        font-size: 24px;
+    }
+
+    .feature-top p {
+        font-size: 11px;
+    }
+
+    .feature-list {
+        margin-top: 25px;
+    }
+
+    .feature-list li {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    /* Ilustrasi kartu */
+
+    .feature-art {
+        width: 43%;
+        height: 42%;
+        right: 0;
+        bottom: 8%;
+    }
+
+    /* Tombol kartu */
+
+    .primary-cta {
+        left: 18px;
+        bottom: 18px;
+
+        width: 180px;
+        height: 46px;
+
+        font-size: 12px;
+    }
+
+    /* Banner Smart Match */
+
+    .smart-banner {
+        height: auto;
+        min-height: 265px;
+
+        padding: 30px 20px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+
+        gap: 18px;
+    }
+
+    .banner-building {
+        width: 50%;
+        opacity: 0.3;
+    }
+
+    .banner-copy {
+        margin: 0;
+        z-index: 1;
+    }
+
+    .banner-copy h2 {
+        font-size: 26px;
+    }
+
+    .banner-copy p {
+        font-size: 14px;
+    }
+
+    .banner-button {
+        z-index: 2;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        margin-top: 0;
+    }
+}
+
+/* =========================================================
+   PERBAIKAN UKURAN IKON KOS MAP
+   Kotak lavender tetap, gambar pin hanya sedikit mengecil
+   ========================================================= */
+
+.map-icon {
+    width: 108px;
+    height: 108px;
+    padding: 0;
+    flex: none;
+}
+
+.map-icon img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+/* Tampilan mobile */
+
+@media (max-width: 650px) {
+    .map-icon {
+        width: 76px;
+        height: 76px;
+    }
+
+    .map-icon img {
+        width: 85%;
+        height: 85%;
+    }
+}
+
+/* Geser pin Kos Map sedikit ke atas */
+
+.map-icon img {
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   MEMPERTEBAL JUDUL KARTU FITUR
+   ========================================================= */
+
+.feature-top h2 {
+    font-weight: 900;
+}
+
+.feature-top h2 span {
+    font-weight: 900;
+}

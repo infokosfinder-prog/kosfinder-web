@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Kos | KosFinder Admin</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/data-kos.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-sidebar-logo">
+            <a href="admin.html" aria-label="KosFinder Dashboard">
+                <img src="assets/logo-kosfinder.png" alt="Logo KosFinder">
+            </a>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <p class="admin-menu-label">MENU UTAMA</p>
+
+            <a href="admin.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="data-kos.html" class="admin-nav-link active">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Data Kos</span>
+            </a>
+
+            <a href="tambah-kos.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <span>Tambah Kos</span>
+            </a>
+
+            <a href="pengguna.html" class="admin-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="10" cy="7" r="4"/>
+                    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Pengguna</span>
+            </a>
+
+            <div class="admin-nav-divider"></div>
+
+            <p class="admin-menu-label">LAINNYA</p>
+
+            <a href="pengaturan.html" class="admin-nav-link">
+                
+<svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true">
+    <path d="M4 7h6"/>
+    <path d="M14 7h6"/>
+    <path d="M4 17h10"/>
+    <path d="M18 17h2"/>
+    <circle cx="12" cy="7" r="2"/>
+    <circle cx="16" cy="17" r="2"/>
+</svg>
+
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-decoration" aria-hidden="true"></div>
+
+        <div class="admin-sidebar-footer">
+            <strong>KosFinder Admin</strong>
+            <p>Kelola data kos dengan mudah</p>
+            <span>© 2026 KosFinder</span>
+        </div>
+
+    </aside>
+
+    <!-- AREA UTAMA -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        
+<header class="kf-topbar">
+    <h1 class="kf-page-title">Data Kos</h1>
+
+    <div class="kf-topbar-right">
+        <button type="button" class="kf-notification" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+            <span class="kf-notification-dot"></span>
+        </button>
+
+        <button type="button"
+                class="kf-admin-profile"
+                id="profileToggle"
+                aria-expanded="false"
+                aria-controls="profileModal">
+            <div class="kf-avatar" id="adminAvatar">A</div>
+            <div class="kf-profile-text">
+                <strong id="adminName">Admin</strong>
+                <span>Administrator</span>
+            </div>
+            <svg class="kf-chevron" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true">
+                <path d="m7 10 5 5 5-5"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+
+        <!-- CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <div class="page-intro">
+
+                <div class="intro-text">
+                    <span class="intro-badge">KELOLA DATA KOS</span>
+
+                    <h1>Data <span>Kos</span></h1>
+
+                    <p>
+                        Lihat, kelola, dan perbarui seluruh data kos
+                        yang terdaftar di KosFinder.
+                    </p>
+                </div>
+
+                <div class="intro-illustration">
+                    <img
+                        src="assets/data-kos-cityscape.png"
+                        alt="Ilustrasi gedung"
+                    >
+                </div>
+
+                <a href="tambah-kos.html" class="btn-add-kos">
+                    <span>＋</span>
+                    Tambah Kos
+                </a>
+
+            </div>
+
+            <!-- STATISTIK -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon total-icon">⌂</div>
+                    <div>
+                        <p>Total Kos</p>
+                        <h2 id="totalKos">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon published-icon">✓</div>
+                    <div>
+                        <p>Dipublikasikan</p>
+                        <h2 id="publishedKos">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon draft-icon">▤</div>
+                    <div>
+                        <p>Draft</p>
+                        <h2 id="draftKos">0</h2>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- DATA TABLE PANEL -->
+            <section class="data-panel">
+
+                <!-- TOOLBAR -->
+                <div class="table-toolbar">
+
+                    <div class="toolbar-left">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                type="search"
+                                id="searchKos"
+                                placeholder="Cari nama kos atau alamat..."
+                            >
+                        </div>
+
+                        <select id="filterStatus" class="filter-select">
+                            <option value="all">Semua Status</option>
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+                        </select>
+
+                    </div>
+
+                    <div class="view-toggle">
+                        <button
+                            type="button"
+                            class="view-btn active"
+                            id="tableViewBtn"
+                            title="Tampilan tabel"
+                        >☷</button>
+
+                        <button
+                            type="button"
+                            class="view-btn"
+                            id="gridViewBtn"
+                            title="Tampilan kartu"
+                        >▦</button>
+                    </div>
+
+                </div>
+
+                <!-- LOADING -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <p>Memuat data kos...</p>
+                </div>
+
+                <!-- ERROR -->
+                <div class="error-state" id="errorState" hidden>
+                    <div class="empty-icon">!</div>
+                    <h3>Gagal Memuat Data</h3>
+                    <p id="errorMessage">
+                        Terjadi kesalahan saat mengambil data.
+                    </p>
+                    <button type="button" id="retryButton">
+                        Coba Lagi
+                    </button>
+                </div>
+
+                <!-- EMPTY -->
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">⌂</div>
+                    <h3 id="emptyTitle">Belum Ada Data Kos</h3>
+                    <p id="emptyDescription">
+                        Tambahkan data kos pertama untuk mulai mengelola
+                        informasi di KosFinder.
+                    </p>
+                    <a href="tambah-kos.html" class="empty-add-button">
+                        ＋ Tambah Kos
+                    </a>
+                </div>
+
+                <!-- TABLE VIEW -->
+                <div class="table-wrapper" id="tableWrapper" hidden>
+
+                    <table class="kos-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Foto</th>
+                                <th>Nama Kos</th>
+                                <th>Alamat</th>
+                                <th>Harga / Bulan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="kosTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- GRID VIEW -->
+                <div class="kos-grid" id="kosGrid" hidden></div>
+
+                <!-- PAGINATION -->
+                <div class="pagination-area" id="paginationArea" hidden>
+
+                    <p id="paginationInfo">
+                        Menampilkan 0 data kos
+                    </p>
+
+                    <div class="pagination-buttons" id="paginationButtons"></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal" hidden>
+
+    <div class="detail-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">INFORMASI KOS</span>
+                <h2>Detail Kos</h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeDetailModal"
+                aria-label="Tutup"
+            >×</button>
+        </div>
+
+        <div id="detailContent"></div>
+
+    </div>
+
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteModal" hidden>
+
+    <div class="confirm-modal">
+
+        <div class="delete-symbol">!</div>
+
+        <h2>Hapus Data Kos?</h2>
+
+        <p>
+            Data kos yang dihapus tidak dapat dikembalikan.
+            Apakah kamu yakin ingin melanjutkan?
+        </p>
+
+        <div class="confirm-actions">
+            <button type="button" id="cancelDelete" class="btn-cancel">
+                Batal
+            </button>
+
+            <button type="button" id="confirmDelete" class="btn-delete">
+                Ya, Hapus
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PANEL PROFIL ADMIN -->
+<div class="profile-overlay" id="profileOverlay"></div>
+
+<section class="profile-modal" id="profileModal" role="dialog"
+         aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="profile-modal-header">
+        <div>
+            <span class="profile-eyebrow">AKUN ADMIN</span>
+            <h2 id="profileModalTitle">Profil Pengguna</h2>
+        </div>
+        <button type="button" class="profile-close" id="profileClose"
+                aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="profile-user-info">
+        <div class="profile-avatar-large" id="profileAvatar">A</div>
+        <div class="profile-user-text">
+            <strong id="profileName">Admin</strong>
+            <span id="profileEmail">Email tidak tersedia</span>
+        </div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <button type="button" class="profile-logout" id="logoutButton">
+        <span aria-hidden="true">↪</span>
+        Logout
+    </button>
+    <p class="profile-note">Keluar dari akun administrator KosFinder.</p>
+</section>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module" src="js/data-kos.js"></script>
+<script type="module" src="js/notifikasi.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | KosFinder</title>
+
+    <meta name="description" content="Dashboard Admin KosFinder untuk mengelola data kos dan pengguna.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-sidebar-logo">
+                <a href="admin.html" aria-label="KosFinder Dashboard">
+                    <img src="assets/logo-kosfinder.png" alt="Logo KosFinder">
+                </a>
+            </div>
+
+            <nav class="admin-navigation">
+
+                <p class="admin-menu-label">MENU UTAMA</p>
+
+                <a href="admin.html" class="admin-nav-link active">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="data-kos.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Data Kos</span>
+                </a>
+
+                <a href="tambah-kos.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v8M8 12h8"/>
+                    </svg>
+                    <span>Tambah Kos</span>
+                </a>
+
+                <a href="pengguna.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="10" cy="7" r="4"/>
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Pengguna</span>
+                </a>
+
+                <div class="admin-nav-divider"></div>
+
+                <p class="admin-menu-label">LAINNYA</p>
+
+                <a href="pengaturan.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 7h6"/>
+                        <path d="M14 7h6"/>
+                        <path d="M4 17h10"/>
+                        <path d="M18 17h2"/>
+                        <circle cx="12" cy="7" r="2"/>
+                        <circle cx="16" cy="17" r="2"/>
+                    </svg>
+                    <span>Pengaturan</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-decoration" aria-hidden="true"></div>
+
+            <div class="admin-sidebar-footer">
+                <strong>KosFinder Admin</strong>
+                <p>Kelola data kos dengan mudah</p>
+                <span>© 2026 KosFinder</span>
+            </div>
+
+        </aside>
+
+        <!-- OVERLAY MOBILE -->
+        <div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
+        <!-- AREA KONTEN -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="kf-topbar">
+
+                <h1 class="kf-page-title">Dashboard Admin</h1>
+
+                <div class="kf-topbar-right">
+
+                    <button type="button" class="kf-notification" aria-label="Notifikasi">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+                        <span class="kf-notification-dot"></span>
+                    </button>
+
+                    <!-- AKUN ADMIN YANG BISA DIKLIK -->
+                    <button type="button"
+                        class="kf-admin-profile"
+                        id="profileToggle"
+                        aria-label="Buka profil admin"
+                        aria-expanded="false">
+
+                        <div class="kf-avatar" id="adminAvatar">A</div>
+
+                        <div class="kf-profile-text">
+                            <strong id="adminName">Admin</strong>
+                            <span>Administrator</span>
+                        </div>
+
+                        <svg class="kf-chevron" viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
+                            <path d="m7 10 5 5 5-5"/>
+                        </svg>
+
+                    </button>
+
+                </div>
+            </header>
+
+            <!-- KONTEN DASHBOARD -->
+            <main class="admin-content">
+
+                <section class="admin-welcome">
+                    <div>
+                        <p class="admin-welcome-label">KOSFINDER ADMINISTRATION</p>
+                        <h1>Dashboard Admin</h1>
+                        <p class="admin-welcome-description">
+                            Selamat datang di panel admin KosFinder.
+                            Kelola data kos dengan mudah dan terstruktur.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- STATISTIK -->
+                <section class="admin-statistics">
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+                                <rect x="14" y="7" width="7" height="14" rx="1"></rect>
+                                <path d="M6 7h1M6 11h1M6 15h1M17 11h1M17 15h1"></path>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-information">
+                            <h2 id="totalKos">0</h2>
+                            <p>Total Kos</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="m8 12 2.5 2.5L16 9"></path>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-information">
+                            <h2 id="totalPublished">0</h2>
+                            <p>Kos Dipublikasikan</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-information">
+                            <h2 id="totalDraft">0</h2>
+                            <p>Kos Draft</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="10" cy="7" r="4"></circle>
+                                <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-information">
+                            <h2 id="totalUsers">0</h2>
+                            <p>Total Pengguna</p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- DATA KOS DAN AKTIVITAS -->
+                <section class="admin-dashboard-grid">
+
+                    <div class="admin-panel latest-kos-panel">
+
+                        <div class="admin-panel-header">
+                            <div class="admin-panel-heading">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+                                    <rect x="14" y="7" width="7" height="14" rx="1"></rect>
+                                </svg>
+                                <h2>Data Kos Terbaru</h2>
+                            </div>
+
+                            <a href="data-kos.html" class="admin-view-all">
+                                Lihat Semua <span>→</span>
+                            </a>
+                        </div>
+
+                        <div class="admin-latest-kos-list" id="latestKosList">
+
+                            <div class="admin-empty-state" id="emptyKosState">
+
+                                <div class="admin-empty-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m3 10 9-7 9 7"></path>
+                                        <path d="M5 9v12h14V9"></path>
+                                        <path d="M9 21v-7h6v7"></path>
+                                    </svg>
+                                </div>
+
+                                <h3>Belum Ada Data Kos</h3>
+
+                                <p>
+                                    Belum ada kos yang ditambahkan.
+                                    Tambahkan data kos pertama untuk mulai
+                                    menampilkan informasi di KosFinder.
+                                </p>
+
+                                <a href="tambah-kos.html" class="admin-primary-button">
+                                    <span>+</span> Tambah Kos
+                                </a>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-panel activity-panel">
+
+                        <div class="admin-panel-header">
+                            <div class="admin-panel-heading">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M12 7v5l3 2"></path>
+                                </svg>
+                                <h2>Aktivitas Terbaru</h2>
+                            </div>
+                        </div>
+
+                        <div class="admin-activity-list" id="adminActivityList">
+
+                            <div class="admin-activity-empty" id="emptyActivityState">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="4" width="14" height="18" rx="2"></rect>
+                                    <path d="M9 4V2h6v2"></path>
+                                    <path d="m9 11 2 2 4-4"></path>
+                                    <path d="M9 17h6"></path>
+                                </svg>
+
+                                <h3>Belum Ada Aktivitas</h3>
+
+                                <p>
+                                    Aktivitas admin seperti penambahan,
+                                    perubahan, dan pengelolaan data kos
+                                    akan muncul di sini.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- BANNER INFORMASI -->
+                <section class="admin-information-banner">
+
+                    <div class="admin-information-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Kelola Kos Lebih Mudah dengan KosFinder</h3>
+                        <p>
+                            Pastikan informasi kos selalu lengkap,
+                            akurat, dan terbaru untuk membantu pengguna
+                            menemukan tempat tinggal yang sesuai.
+                        </p>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                <p>© 2026 KosFinder. Hak cipta dilindungi.</p>
+                <span>Admin Panel</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- OVERLAY PROFIL -->
+    <div class="profile-overlay" id="profileOverlay"></div>
+
+    <!-- PANEL PROFIL ADMIN -->
+    <section class="profile-modal" id="profileModal"
+        role="dialog" aria-modal="true" aria-labelledby="profileName">
+
+        <div class="profile-modal-header">
+
+            <div class="profile-avatar-large" id="profileAvatar">A</div>
+
+            <div class="profile-user-info">
+                <h2 id="profileName">Admin</h2>
+                <p id="profileEmail">Memuat email...</p>
+                <span>Administrator KosFinder</span>
+            </div>
+
+            <button type="button"
+                class="profile-close"
+                id="profileClose"
+                aria-label="Tutup profil">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <button type="button" class="profile-logout" id="logoutButton">
+            <span>↪</span> Logout
+        </button>
+
+        <p class="profile-note">
+            Keluar dari akun administrator KosFinder
+        </p>
+
+    </section>
+
+    <!-- SUPABASE DAN JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+<script type="module" src="js/notifikasi.js"></script>
+
+</body>
+</html>
